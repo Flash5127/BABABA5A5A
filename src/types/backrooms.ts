@@ -43,7 +43,14 @@ export type BiomeType =
   | 'subway'
   | 'stopmotion'
   | 'library'
-  | 'hospital_run';
+  | 'hospital_run'
+  | 'playground'
+  | 'amusement_park'
+  | 'diner'
+  | 'party_room'
+  | 'indoor_play'
+  | 'theater'
+  | 'grand_hotel';
 
 export interface BackroomsLevel {
   id: string;
@@ -65,7 +72,7 @@ export interface BackroomsLevel {
   entrances?: string;
   exits?: string;
   navNote: string;
-  canonSource: 'wikidot' | 'fandom';
+  canonSource: 'wikidot' | 'fandom' | 'sandbox' | 'non_mainlist';
   canonNote?: string;
   photoSearchQuery?: string;
   img: string | null;

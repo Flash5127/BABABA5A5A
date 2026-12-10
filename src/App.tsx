@@ -39,7 +39,7 @@ export default function App() {
 
   const [crtEnabled, setCrtEnabled] = useState(true);
   const [ambientMuted, setAmbientMuted] = useState(false);
-  const [ambientVolume, setAmbientVolume] = useState(35);
+  const [ambientVolume, setAmbientVolume] = useState(22);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
   const rollTimersRef = useRef<number[]>([]);
@@ -130,7 +130,6 @@ export default function App() {
       setCurrentLevel(level);
       setTickerLevel(level);
       triggerGlitchEffect();
-      audioEngine.adaptToLevel(level);
 
       if (recordHistory) {
         setHistory((prev) => {
@@ -153,7 +152,7 @@ export default function App() {
     (level: BackroomsLevel) => {
       clearRollTimers();
       setIsRolling(false);
-      audioEngine.ensureStarted(level);
+      audioEngine.ensureStarted();
       commitLevelSelection(level, true);
     },
     [clearRollTimers, commitLevelSelection]
@@ -199,7 +198,7 @@ export default function App() {
   );
 
   const rollRandomLevel = useCallback(() => {
-    audioEngine.ensureStarted(currentLevel);
+    audioEngine.ensureStarted();
     if (isRolling) return;
     if (filteredLevels.length === 0) {
       showToast('NO LEVELS MATCH ACTIVE FILTERS // RESET TO ROLL');
@@ -212,7 +211,6 @@ export default function App() {
 
     executeRollFromPool(unrolledLevels, false);
   }, [
-    currentLevel,
     isRolling,
     filteredLevels.length,
     unrolledLevels,
@@ -226,7 +224,7 @@ export default function App() {
   }, [showToast]);
 
   const handleResetSeenAndRoll = useCallback(() => {
-    audioEngine.ensureStarted(currentLevel);
+    audioEngine.ensureStarted();
     if (isRolling) return;
     if (filteredLevels.length === 0) {
       setSeenLevelIds([]);
@@ -235,35 +233,32 @@ export default function App() {
     }
     executeRollFromPool(filteredLevels, true);
     showToast('SEEN HISTORY RESET // ROLLING FRESH POOL');
-  }, [currentLevel, isRolling, filteredLevels, executeRollFromPool, showToast]);
+  }, [isRolling, filteredLevels, executeRollFromPool, showToast]);
 
   const handleToggleAmbientMute = useCallback(() => {
     setAmbientMuted((prev) => {
       const next = !prev;
       if (!next) {
-        audioEngine.ensureStarted(currentLevel);
+        audioEngine.ensureStarted();
       }
       audioEngine.setMuted(next);
       return next;
     });
-  }, [currentLevel]);
+  }, []);
 
-  const handleVolumeChange = useCallback(
-    (vol: number) => {
-      const clamped = Math.max(0, Math.min(100, vol));
-      setAmbientVolume(clamped);
-      audioEngine.ensureStarted(currentLevel);
-      audioEngine.setVolume(clamped);
-      if (clamped === 0) {
-        setAmbientMuted(true);
-        audioEngine.setMuted(true);
-      } else {
-        setAmbientMuted(false);
-        audioEngine.setMuted(false);
-      }
-    },
-    [currentLevel]
-  );
+  const handleVolumeChange = useCallback((vol: number) => {
+    const clamped = Math.max(0, Math.min(100, vol));
+    setAmbientVolume(clamped);
+    audioEngine.ensureStarted();
+    audioEngine.setVolume(clamped);
+    if (clamped === 0) {
+      setAmbientMuted(true);
+      audioEngine.setMuted(true);
+    } else {
+      setAmbientMuted(false);
+      audioEngine.setMuted(false);
+    }
+  }, []);
 
   const handlePrev = useCallback(() => {
     const pool = filteredLevels.length > 0 ? filteredLevels : LEVELS_DB;
@@ -300,16 +295,11 @@ export default function App() {
     setSearchQuery('');
   }, []);
 
-  const currentLevelRef = useRef(currentLevel);
-  useEffect(() => {
-    currentLevelRef.current = currentLevel;
-  }, [currentLevel]);
-
-  // Automatically start the autonomous soundscape on first user interaction
+  // Automatically start the ambient music queue on first user interaction
   useEffect(() => {
     const startOnGesture = () => {
-      audioEngine.ensureStarted(currentLevelRef.current);
       audioEngine.setVolume(ambientVolume);
+      audioEngine.ensureStarted();
     };
     window.addEventListener('pointerdown', startOnGesture, { once: true });
     window.addEventListener('keydown', startOnGesture, { once: true });

@@ -27,6 +27,14 @@ export const DossierDetail: React.FC<DossierDetailProps> = ({
               <span className="text-[10.5px] font-bold tracking-[0.12em] uppercase text-[#d8b4fe] bg-[rgba(182,138,255,0.12)] border border-[rgba(182,138,255,0.42)] px-2 py-0.5 rounded-[3px]">
                 [FANDOM CANON]
               </span>
+            ) : level.canonSource === 'sandbox' ? (
+              <span className="text-[10.5px] font-bold tracking-[0.12em] uppercase text-[#f59e0b] bg-[rgba(245,158,11,0.12)] border border-[rgba(245,158,11,0.42)] px-2 py-0.5 rounded-[3px]">
+                [WIKIDOT SANDBOX / NON-MAINLIST]
+              </span>
+            ) : level.canonSource === 'non_mainlist' ? (
+              <span className="text-[10.5px] font-bold tracking-[0.12em] uppercase text-[#fbbf24] bg-[rgba(251,191,36,0.12)] border border-[rgba(251,191,36,0.42)] px-2 py-0.5 rounded-[3px]">
+                [ALT WIKI / NON-MAINLIST]
+              </span>
             ) : (
               <span className="text-[10.5px] font-semibold tracking-[0.12em] uppercase text-[var(--accent-cyan)] bg-[rgba(103,195,255,0.08)] border border-[rgba(103,195,255,0.28)] px-2 py-0.5 rounded-[3px]">
                 WIKIDOT CANON

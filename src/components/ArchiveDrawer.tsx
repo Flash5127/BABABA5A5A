@@ -246,6 +246,16 @@ export const ArchiveDrawer: React.FC<ArchiveDrawerProps> = ({
                         FANDOM
                       </span>
                     )}
+                    {lvl.canonSource === 'sandbox' && (
+                      <span className="text-[#f59e0b] font-bold border border-[rgba(245,158,11,0.4)] bg-[rgba(245,158,11,0.1)] px-1 rounded-[2px]">
+                        SANDBOX
+                      </span>
+                    )}
+                    {lvl.canonSource === 'non_mainlist' && (
+                      <span className="text-[#fbbf24] font-bold border border-[rgba(251,191,36,0.4)] bg-[rgba(251,191,36,0.1)] px-1 rounded-[2px]">
+                        ALT WIKI
+                      </span>
+                    )}
                     {lvl.img && (
                       <span
                         title="Has archival photograph"

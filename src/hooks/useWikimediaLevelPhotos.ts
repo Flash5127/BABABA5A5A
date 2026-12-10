@@ -145,6 +145,13 @@ const BIOME_FALLBACK_KEYWORDS: Record<BiomeType, string> = {
   stopmotion: 'green rolling hills pastel sky',
   library: 'quiet library bookshelves hall',
   hospital_run: 'hospital corridor hallway',
+  playground: 'playground swings night',
+  amusement_park: 'roller coaster fog',
+  diner: 'retro diner interior',
+  party_room: 'birthday party balloons',
+  indoor_play: 'indoor playground',
+  theater: 'theater seats interior',
+  grand_hotel: 'grand hotel corridor',
 };
 
 const ENV_KEYWORD_RULES: Array<[RegExp, string]> = [

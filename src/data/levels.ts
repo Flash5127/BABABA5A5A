@@ -115,4 +115,11 @@ export const BIOME_DISPLAY_NAMES: Record<string, string> = {
   stopmotion: 'PASTEL HILLS',
   library: 'STACKED ARCHIVE',
   hospital_run: 'CRIMSON CORRIDOR',
+  playground: 'PLAYGROUND COURTYARD',
+  amusement_park: 'AMUSEMENT PARK',
+  diner: 'DINER / CAFÉ',
+  party_room: 'PARTY HALL',
+  indoor_play: 'INDOOR PLAY COMPLEX',
+  theater: 'THEATER COMPLEX',
+  grand_hotel: 'GRAND HOTEL TOWER',
 };
