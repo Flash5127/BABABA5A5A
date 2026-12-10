@@ -1,0 +1,6 @@
+{
+  "name": "The Backrooms // Level Roller & Archive",
+  "description": "An interactive M.E.G. archival terminal, random level roller, procedural liminal scene renderer, and Web Audio ambient soundscape synthesizer for The Backrooms.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
